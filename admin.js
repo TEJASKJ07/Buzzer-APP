@@ -1,5 +1,4 @@
 import { db } from "./firebase-config.js";
-import { playBuzzerSound, unlockBuzzerAudio } from "./buzzer-sound.js";
 
 import {
     ref,
@@ -16,11 +15,6 @@ const endSessionButton = document.getElementById("endSession");
 const currentBuzzList = document.getElementById("currentBuzzList");
 
 let currentData = null;
-let hasInitialized = false;
-let lastAnnouncedWinnerKey = null;
-
-document.addEventListener("pointerdown", unlockBuzzerAudio, { once: true });
-document.addEventListener("keydown", unlockBuzzerAudio, { once: true });
 
 function getSortedBuzzes(session) {
     if (!session) return [];
@@ -74,22 +68,7 @@ onValue(buzzerRef, (snapshot) => {
     currentData = snapshot.val();
     const session = currentData?.currentSession;
 
-    const sortedBuzzes = renderCurrentBuzzes(session);
-    const firstBuzz = sortedBuzzes[0] || session?.winner || null;
-
-    const winnerKey = session && firstBuzz
-        ? `${session.id}:${firstBuzz.timestamp}`
-        : null;
-
-    if (!hasInitialized) {
-        hasInitialized = true;
-        lastAnnouncedWinnerKey = winnerKey;
-    } else if (session?.status === "active" && winnerKey && winnerKey !== lastAnnouncedWinnerKey) {
-        lastAnnouncedWinnerKey = winnerKey;
-        playBuzzerSound();
-    } else if (!winnerKey) {
-        lastAnnouncedWinnerKey = null;
-    }
+    renderCurrentBuzzes(session);
 
     if (!session) {
         endSessionButton.disabled = true;
@@ -103,7 +82,6 @@ onValue(buzzerRef, (snapshot) => {
 
 // Start a new session
 startSessionButton.addEventListener("click", async () => {
-    unlockBuzzerAudio();
     startSessionButton.disabled = true;
 
     try {
