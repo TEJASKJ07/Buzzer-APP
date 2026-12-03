@@ -1,0 +1,224 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #310e57;
+    color: #fddf9e;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+header h1 span {
+    color: #fddf9e;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background-color: #fddf9e;
+    width: 100%;
+    max-width: 450px;
+    padding: 40px 30px;
+    border-radius: 25px;
+    text-align: center;
+    color: #310e57;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.name-section {
+    margin-bottom: 35px;
+    text-align: left;
+}
+
+.name-section label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.name-section input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #310e57;
+    border-radius: 10px;
+    background: transparent;
+    color: #310e57;
+    font-size: 16px;
+    outline: none;
+}
+
+.name-section input::placeholder {
+    color: #72578b;
+}
+
+.buzzer-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 20px;
+}
+
+.buzz-button {
+    width: 200px;
+    height: 200px;
+
+    border-radius: 50%;
+
+    border: 9px solid #310e57;
+
+    background: linear-gradient(145deg,
+            #51217e,
+            #310e57);
+
+    color: #fddf9e;
+
+    font-size: 36px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 0 #1c0734,
+        0 18px 20px rgba(0, 0, 0, 0.3),
+        inset 0 5px 8px rgba(255, 255, 255, 0.2),
+        inset 0 -5px 8px rgba(0, 0, 0, 0.2);
+
+    transition:
+        transform 0.08s ease,
+        box-shadow 0.08s ease;
+}
+
+.buzz-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 0 #1c0734,
+        0 21px 22px rgba(0, 0, 0, 0.3),
+        inset 0 5px 8px rgba(255, 255, 255, 0.2);
+}
+
+.buzz-button:active:not(:disabled) {
+    transform: translateY(9px);
+
+    box-shadow:
+        0 3px 0 #1c0734,
+        0 6px 10px rgba(0, 0, 0, 0.2),
+        inset 0 5px 8px rgba(0, 0, 0, 0.2);
+}
+
+.buzz-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#status {
+    margin: 30px 0;
+    font-size: 15px;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+.winner-section {
+    background-color: #310e57;
+    color: #fddf9e;
+    padding: 25px 15px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.winner-label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.winner-section h2 {
+    font-size: 32px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+#winnerTime,
+#adminTime {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+#sessionInfo {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.reset-button,
+.admin-button {
+    background: #310e57;
+    border: 2px solid #310e57;
+    color: #fddf9e;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.reset-button:disabled,
+.admin-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#history {
+    font-size: 14px;
+    text-align: left;
+}
+
+.history-item {
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border: 1px solid #310e57;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+}
+
+footer a {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #fddf9e;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}

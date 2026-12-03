@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuickBuzz</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>QUICK<span>BUZZ</span></h1>
+        <p>Who will buzz first?</p>
+    </header>
+
+    <main>
+
+        <div class="container">
+
+            <div class="name-section">
+
+                <label for="playerName">ENTER YOUR NAME</label>
+
+                <input type="text" id="playerName" placeholder="Your name..." maxlength="30">
+
+            </div>
+
+            <div class="buzzer-wrapper">
+
+                <button id="buzzButton" class="buzz-button" disabled>
+                    BUZZ!
+                </button>
+
+            </div>
+
+            <p id="status">Connecting to buzzer...</p>
+
+            <div class="winner-section">
+
+                <p class="winner-label">FIRST TO BUZZ</p>
+
+                <h2 id="winnerName">---</h2>
+
+                <p id="winnerTime"></p>
+
+            </div>
+
+            <p id="sessionInfo">Waiting for session...</p>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        <a href="admin.html">ADMIN PANEL</a>
+
+        <p>QUICKBUZZ &copy; 2026</p>
+
+    </footer>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
