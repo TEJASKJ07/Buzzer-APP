@@ -2,95 +2,55 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>QuickBuzz Admin</title>
-
     <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
     <header>
-
         <h1>QUICK<span>BUZZ</span></h1>
-
         <p>Administrator Dashboard</p>
-
     </header>
 
     <main>
-
         <div class="container">
-
             <h2>ADMIN PANEL</h2>
 
             <div class="winner-section">
-
                 <p class="winner-label">CURRENT SESSION</p>
-
                 <h2 id="sessionNumber">NONE</h2>
-
                 <p id="sessionStatus">No active session</p>
-
             </div>
 
             <div class="winner-section">
-
                 <p class="winner-label">FIRST PERSON TO BUZZ</p>
-
                 <h2 id="adminWinner">---</h2>
-
                 <p id="adminTime"></p>
-
             </div>
 
             <button id="startSession" class="admin-button">
-
                 START NEW SESSION
-
             </button>
 
             <br><br>
 
             <button id="endSession" class="reset-button">
-
                 END CURRENT SESSION
-
             </button>
 
-            <h3 style="margin-top:35px; margin-bottom:15px;">
-
-                SESSION HISTORY
-
-            </h3>
-
-            <div id="history">
-
-                No previous sessions.
-
-            </div>
-
-            <br>
+            <br><br>
 
             <a href="index.html" style="color:#310e57;">
-
                 BACK TO BUZZER
-
             </a>
-
         </div>
-
     </main>
 
     <footer>
-
         QUICKBUZZ ADMIN PANEL
-
     </footer>
 
     <script type="module" src="admin.js"></script>
