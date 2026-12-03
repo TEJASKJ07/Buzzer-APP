@@ -9,8 +9,6 @@ import {
 
 const buzzerRef = ref(db, "buzzer");
 
-const sessionNumber = document.getElementById("sessionNumber");
-const sessionStatus = document.getElementById("sessionStatus");
 const adminWinner = document.getElementById("adminWinner");
 const adminTime = document.getElementById("adminTime");
 const startSessionButton = document.getElementById("startSession");
@@ -94,26 +92,13 @@ onValue(buzzerRef, (snapshot) => {
     }
 
     if (!session) {
-        sessionNumber.textContent = "NONE";
-        sessionStatus.textContent = "No active session";
         endSessionButton.disabled = true;
         return;
     }
 
-    sessionNumber.textContent = "SESSION " + session.id;
-
-    if (session.status === "active") {
-        endSessionButton.disabled = false;
-        sessionStatus.textContent = sortedBuzzes.length > 0
-            ? `ACTIVE - ${sortedBuzzes.length} buzz${sortedBuzzes.length === 1 ? "" : "es"} recorded`
-            : "ACTIVE - Waiting for buzz";
-    } else {
-        endSessionButton.disabled = true;
-        sessionStatus.textContent = "SESSION ENDED";
-    }
+    endSessionButton.disabled = session.status !== "active";
 }, (error) => {
     console.error("Firebase listener error:", error);
-    sessionStatus.textContent = "DATABASE ERROR: " + error.message;
 });
 
 // Start a new session
@@ -153,7 +138,6 @@ startSessionButton.addEventListener("click", async () => {
         });
     } catch (error) {
         console.error("START SESSION ERROR:", error);
-        sessionStatus.textContent = "ERROR: " + error.message;
     } finally {
         startSessionButton.disabled = false;
     }
@@ -187,7 +171,6 @@ endSessionButton.addEventListener("click", async () => {
         });
     } catch (error) {
         console.error("END SESSION ERROR:", error);
-        sessionStatus.textContent = "ERROR: " + error.message;
 
         if (currentData?.currentSession?.status === "active") {
             endSessionButton.disabled = false;
