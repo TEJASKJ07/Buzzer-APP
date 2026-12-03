@@ -193,12 +193,14 @@ main {
     cursor: not-allowed;
 }
 
-#history {
+#history,
+#currentBuzzList {
     font-size: 14px;
     text-align: left;
 }
 
-.history-item {
+.history-item,
+.buzz-item {
     padding: 10px 12px;
     margin-bottom: 8px;
     border: 1px solid #310e57;
